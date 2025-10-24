@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Daily Production Calculator</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#2E7D32" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Daily Production Calculator</h1>
+    <p class="subtitle">Pick Menu → Week → Day. Dishes grouped by type. Enter KS1 & KS2 and Calculate. Results are shown per dish.</p>
+  </header>
+
+  <main>
+    <section class="controls">
+      <div class="row">
+        <label for="menuSelect">Menu</label>
+        <select id="menuSelect"><option value="">Loading…</option></select>
+      </div>
+
+      <div class="row">
+        <label for="weekSelect">Week</label>
+        <select id="weekSelect"><option value="">Select menu first</option></select>
+      </div>
+
+      <div class="row">
+        <label for="daySelect">Day</label>
+        <select id="daySelect"><option value="">Select week first</option></select>
+      </div>
+
+      <div class="row small-inputs">
+        <label for="ks1Input">KS1</label>
+        <input type="number" id="ks1Input" min="0" value="0" />
+        <label for="ks2Input">KS2</label>
+        <input type="number" id="ks2Input" min="0" value="0" />
+      </div>
+
+      <div class="row actions">
+        <button id="showDishesBtn">Show Dishes</button>
+        <button id="calculateBtn" class="primary">Calculate All (per dish)</button>
+        <button id="installBtn" class="install" style="display:none;">Install App</button>
+      </div>
+    </section>
+
+    <section id="dishesSection" class="hidden">
+      <h2>Planned Dishes <small>(toggle to include/exclude)</small></h2>
+      <div id="dishesContainer"></div>
+      <p class="hint">By default all dishes are selected. Untick any dish you don't want included in today's production.</p>
+    </section>
+
+    <section id="resultsSection" class="hidden">
+      <h2 id="resultsTitle">Results</h2>
+
+      <article id="byDishResults">
+        <h3>Per Dish (grouped by Type of dish)</h3>
+        <div id="groupedDishes"></div>
+      </article>
+
+      <div class="actions right">
+        <button id="downloadAllPerDish">⬇️ Download Per-Dish CSV</button>
+        <button id="printBtn">🖨️ Print</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>Uses your <code>Primary_IngredientList_CLEAN.json</code> file. Theme colour: green.</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

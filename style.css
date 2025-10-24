@@ -1,0 +1,53 @@
+:root{--accent:#2E7D32;--muted:#666}
+*{box-sizing:border-box}
+body{
+  font-family: Arial, Helvetica, sans-serif;
+  margin:12px;
+  background:#f7f7f7;
+  color:#222;
+}
+header{ text-align:center; margin-bottom:12px }
+h1{ color:var(--accent) }
+.subtitle{ color:var(--muted); font-size:0.95rem }
+
+.controls{
+  background:#fff; padding:12px; border-radius:8px; margin-bottom:12px;
+  box-shadow:0 1px 3px rgba(0,0,0,0.06);
+}
+.row{ display:flex; gap:8px; align-items:center; margin-bottom:8px; flex-wrap:wrap }
+.row label{ min-width:70px; font-weight:600 }
+select, input[type="number"]{
+  padding:6px 8px; border:1px solid #ddd; border-radius:6px; min-width:140px;
+}
+.small-inputs { gap:6px; }
+.actions{ margin-top:6px; display:flex; gap:8px; align-items:center; flex-wrap:wrap }
+.actions.right { text-align:right; display:flex; gap:8px; justify-content:flex-end }
+button{ padding:8px 12px; border-radius:6px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer }
+button.install{ background:#fff; color:var(--accent); border:1px dashed var(--accent) }
+.smallBtn{ margin-top:8px; padding:6px 10px; font-size:0.9rem; border-radius:6px }
+button.primary{ background:var(--accent) }
+button:hover{ opacity:0.95 }
+
+.hidden{ display:none }
+
+.typeBlock{ background:#fff; padding:8px; border-radius:6px; margin-bottom:8px; border-left:4px solid #eee }
+.typeBlock h4{ margin:0 0 6px 0 }
+.dishRow{ padding:6px 0; border-top:1px dashed #f0f0f0 }
+
+.dishBlock{ background:#fff; padding:8px; border-radius:6px; margin-bottom:10px }
+table{ width:100%; border-collapse:collapse; margin-top:8px; background:#fff }
+table th, table td{ border:1px solid #e6e6e6; padding:6px; text-align:left; font-size:0.95rem }
+.small{ color:#666; font-size:0.9rem; margin-left:6px }
+
+footer{ margin-top:16px; text-align:center; color:#666; font-size:0.85rem }
+
+/* Responsive */
+@media (max-width:800px){
+  .row{ flex-direction:column; align-items:stretch }
+  .row label{ min-width:auto }
+  .actions.right{ justify-content:center }
+}
+@media print{
+  header, .controls, .actions, .hint, button { display:none !important }
+  body{ margin:5mm; }
+}
